@@ -33,6 +33,24 @@
   open(current());
   wide.addEventListener("change", function () { open(current()); });
 
+  // Bio and abstract pop-ups (native dialogs: Escape closes, focus returns to the button)
+  [].forEach.call(root.querySelectorAll(".spk-more"), function (b) {
+    b.addEventListener("click", function () {
+      var d = document.getElementById(b.getAttribute("data-bio"));
+      b.focus(); // Safari does not focus a clicked button
+      d.showModal();
+      d.scrollTop = 0;
+    });
+  });
+  [].forEach.call(root.querySelectorAll(".spk-dialog"), function (d) {
+    d.querySelector(".spk-close").addEventListener("click", function () { d.close(); });
+    d.addEventListener("click", function (e) {
+      if (e.target !== d) return; // a click on the dimmed page closes it
+      var r = d.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+    });
+  });
+
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]motion=on\b/.test(location.search);
   if (calm || !window.gsap || !window.ScrollTrigger) return;
   void root.offsetWidth; // settle the gallery layout first, so it does not animate on load

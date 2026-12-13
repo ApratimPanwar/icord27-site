@@ -50,6 +50,33 @@
 .spk-note { color: var(--soft); font-size: .92rem; margin-top: 16px !important; }
 body.brand .speakers :focus-visible { outline-color: var(--lime); }
 
+.spk-more { align-self: flex-start; min-height: 44px; padding: 9px 18px; border: 1.5px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: 700 .95rem/1.3 var(--font-sans); cursor: pointer; transition: background .2s, color .2s; }
+.spk-award .spk-more { margin-top: 12px; }
+.spk-award .spk-more:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.spk-info .spk-more:hover { background: #fff; color: var(--ink); border-color: #fff; }
+body.brand .spk-award .spk-more:focus-visible, body.brand .spk-dialog :focus-visible { outline-color: var(--magenta); }
+
+/* ---------- Bio and abstract ---------- */
+.spk-dialog { width: min(820px, calc(100vw - 32px)); max-height: min(88vh, 900px); padding: 0; border: 0; border-radius: 22px; background: var(--paper); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+/* The site's Bootstrap sets dialog to display: block, which would show closed ones */
+.spk-dialog:not([open]) { display: none; }
+.spk-dialog::backdrop { background: rgba(20, 16, 20, .72); }
+html:has(.spk-dialog[open]) { overflow: hidden; }
+.spk-close { position: sticky; top: 14px; float: right; z-index: 2; width: 44px; height: 44px; margin: 14px 14px 0 0; border: 0; border-radius: 50%; background: var(--ink); color: #fff; font: 400 1.6rem/1 var(--font-sans); cursor: pointer; }
+.spk-dialog-head { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 26px; align-items: center; padding: 30px 74px 0 34px; }
+.spk-dialog-photo { --acc: var(--magenta); position: relative; height: 200px; border-radius: 16px; background: var(--acc); overflow: hidden; }
+.is-teal .spk-dialog-photo { --acc: var(--teal); }
+.is-green .spk-dialog-photo { --acc: var(--green); }
+.spk-dialog-photo img { position: absolute; left: 50%; bottom: -1px; height: 96%; width: auto; max-width: none; transform: translateX(-50%); }
+.spk-dialog-meta { font-size: .95rem; font-weight: 600; color: var(--magenta-ink); }
+.spk-dialog h3 { font: 800 clamp(1.5rem, 3vw, 2.1rem)/1.12 var(--font-sans); letter-spacing: -.02em; margin: 6px 0 8px; }
+.spk-dialog-body { padding: 24px 34px 36px; }
+.spk-dialog .spk-talk { font-size: 1.3rem; }
+.spk-dialog h4 { font: 800 1.1rem/1.3 var(--font-sans); margin: 24px 0 8px; color: var(--ink); }
+.spk-dialog-body p:not(.spk-talk), .spk-dialog-body li { font-size: 1.03rem; line-height: 1.62; max-width: 72ch; }
+.spk-dialog-body p + p, .spk-dialog-body p + ul { margin-top: 12px; }
+.spk-dialog-body ul { list-style: disc; padding-left: 22px; margin-bottom: 0; }
+
 /* ---------- Wide screens: panels that open on hover, focus or click ---------- */
 @media (min-width: 1101px) {
   .spk-js .spk-rail { margin: 0; padding: 0; overflow: visible; gap: 12px; }
@@ -78,6 +105,9 @@ body.brand .speakers :focus-visible { outline-color: var(--lime); }
   .spk-head p { justify-self: start; }
 }
 @media (max-width: 640px) {
+  .spk-dialog-head { grid-template-columns: 1fr; gap: 16px; padding: 22px 22px 0; }
+  .spk-dialog-photo { width: 150px; height: 168px; }
+  .spk-dialog-body { padding: 18px 22px 28px; }
   .speakers { padding: 52px 0 48px; }
   .spk-head { margin-bottom: 28px; }
   .spk-award { grid-template-columns: 1fr; gap: 0; padding: 22px 22px 0; }
