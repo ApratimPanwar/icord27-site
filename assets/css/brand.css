@@ -493,6 +493,8 @@ a.logo-tile:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px;
 .logo-tile { height: 58px; display: flex; align-items: center; }
 .logo-tile img { height: 100%; width: auto; max-width: 210px; object-fit: contain; mix-blend-mode: multiply; }
 .logo-tile.logo-drs img { transform: scale(1.15); transform-origin: left center; }
+/* near-square sponsor mark: taller than the wide logos so its wordmark reads, without moving the row */
+.logo-tile.logo-i40 { height: 80px; margin-block: -11px; }
 .footer-main { padding: 48px 0 28px; }
 .footer-main .wrap { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 36px; }
 .footer-main h4 { color: #fff; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 14px; font-weight: 700; }
@@ -573,6 +575,7 @@ a.logo-tile:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px;
   .footer-main .wrap { grid-template-columns: 1fr; }
   .footer-logos .wrap { justify-content: flex-start; }
   .logo-tile { height: 46px; }
+  .logo-tile.logo-i40 { height: 66px; margin-block: -10px; }
   .logo-tile img { max-width: 160px; }
   .content-area { padding-top: 36px; }
   .timeline-brand { overflow: visible; }
