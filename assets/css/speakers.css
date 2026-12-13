@@ -1,0 +1,86 @@
+/* ==========================================================================
+   ICoRD'27 speakers section (below the hero)
+   Two ICONNN awardee features + an expanding keynote gallery.
+   Everything is readable without JavaScript. speakers.js adds the gallery
+   behaviour (.spk-js) and motion (.spk-motion).
+   ========================================================================== */
+.speakers { --panel: #322c32; --soft: #cfc9c2; background: var(--ink); color: var(--paper); padding: 76px 0 72px; margin-top: 28px; position: relative; overflow: hidden; }
+.speakers .wrap { position: relative; }
+.speakers h2, .speakers h3, .speakers p { margin: 0; }
+.spk-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; margin-bottom: 40px; }
+.spk-head h2 { font: 800 clamp(2.1rem, 4vw, 3.6rem)/1.06 var(--font-sans); letter-spacing: -.03em; color: #fff; }
+.spk-head p { color: var(--soft); font-size: 1.08rem; max-width: 46ch; justify-self: end; }
+
+.spk-tag { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; border-radius: 999px; padding: 6px 14px; font: 700 .86rem/1.3 var(--font-sans); background: var(--lime); color: var(--ink); }
+.spk-day { font-size: .95rem; font-weight: 600; }
+
+/* ---------- ICONNN awardees ---------- */
+.spk-awards { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.spk-award { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(190px, 19.5vw, 262px); gap: 20px; min-height: 372px; padding: 30px 26px 0 30px; border-radius: 22px; background: var(--paper); color: var(--ink); overflow: hidden; }
+.spk-award-copy { display: flex; flex-direction: column; padding-bottom: 28px; position: relative; z-index: 1; }
+.spk-award h3 { font: 800 clamp(1.5rem, 2.1vw, 1.95rem)/1.12 var(--font-sans); letter-spacing: -.02em; margin: 18px 0 8px; }
+.spk-affil { font-size: .95rem; line-height: 1.45; color: var(--muted); }
+.spk-talk { font: 700 1.1rem/1.35 var(--font-title); }
+.spk-award .spk-talk { margin: 18px 0 14px; }
+.spk-award .spk-day { margin-top: auto; color: var(--magenta-ink); }
+.spk-award.is-teal .spk-day { color: var(--teal-ink); }
+/* The head rises out of the circle; the shoulders are clipped by it */
+.spk-pop { position: relative; align-self: end; margin-bottom: 28px; aspect-ratio: 1.2 / 1.46; overflow: hidden; border-radius: 0 0 50% 50% / 0 0 41.1% 41.1%; }
+.spk-disc { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 1; border-radius: 50%; background: var(--magenta); }
+.is-teal .spk-disc { background: var(--teal); }
+.spk-pop img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---------- Keynote gallery: swipe rail by default ---------- */
+.spk-rail { list-style: none; margin: 0 -28px; padding: 0 28px 14px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 28px; scrollbar-width: thin; scrollbar-color: #6b636b transparent; }
+.spk-card { --acc: var(--teal); flex: 0 0 286px; scroll-snap-align: start; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: var(--panel); }
+.spk-card.is-magenta { --acc: var(--magenta); }
+.spk-card.is-green { --acc: var(--green); }
+.spk-card h3 { font: inherit; }
+.spk-face { position: relative; display: block; width: 100%; height: 330px; padding: 0; border: 0; background: linear-gradient(var(--acc) 85%, var(--panel) 94%); color: #fff; text-align: left; overflow: hidden; }
+.spk-face img { position: absolute; left: 50%; bottom: 4px; height: 100%; width: auto; max-width: none; transform: translateX(-50%); }
+.spk-face::after { content: ""; position: absolute; inset: 45% -1px -1px; background: linear-gradient(rgba(50, 44, 50, 0), var(--panel) 80%); }
+.spk-name { position: absolute; left: 16px; right: 10px; bottom: 14px; z-index: 1; font: 800 1.12rem/1.2 var(--font-sans); }
+.spk-name small { display: block; font-size: .86rem; font-weight: 600; }
+.spk-info { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 18px 18px 20px; }
+.spk-info .spk-affil { color: var(--soft); }
+.spk-info .spk-talk { color: #fff; }
+.spk-info .spk-day { margin-top: auto; padding-top: 6px; color: var(--lime); }
+.spk-info .spk-tag { background: transparent; color: #fff; padding: 0; }
+.spk-info .spk-tag .shape { font-size: 11px; }
+.spk-note { color: var(--soft); font-size: .92rem; margin-top: 16px !important; }
+body.brand .speakers :focus-visible { outline-color: var(--lime); }
+
+/* ---------- Wide screens: panels that open on hover, focus or click ---------- */
+@media (min-width: 1101px) {
+  .spk-js .spk-rail { margin: 0; padding: 0; overflow: visible; gap: 12px; }
+  .spk-js .spk-card { position: relative; flex: 1 1 0; min-width: 0; height: 430px; display: block; }
+  .spk-js .spk-card.is-open { flex-grow: 3.55; }
+  .spk-js .spk-face { height: 430px; cursor: pointer; background: linear-gradient(var(--acc) 72%, var(--panel) 75%); }
+  .spk-js .spk-face img { height: 66%; bottom: 25%; }
+  /* This photo is cropped at the hairline, so it always touches the top of the tile */
+  .spk-js .spk-card.is-tight .spk-face img { height: 76%; bottom: 24%; }
+  .spk-js .spk-card.is-open .spk-face { width: 46%; }
+  .spk-js .spk-card.is-open .spk-face img { height: 88%; bottom: 12%; }
+  .spk-js .spk-card.is-tight.is-open .spk-face img { height: 88%; bottom: 12%; }
+  .spk-js .spk-face::after { inset: 52% -1px -1px; background: linear-gradient(rgba(50, 44, 50, 0), var(--panel) 46%); }
+  .spk-js .spk-info { position: absolute; top: 0; right: 0; bottom: 0; width: 54%; padding: 24px 20px 22px; opacity: 0; visibility: hidden; }
+  .spk-js .spk-card.is-open .spk-info { opacity: 1; visibility: visible; }
+  .spk-motion .spk-card { transition: flex-grow .6s cubic-bezier(.22, 1, .36, 1); }
+  .spk-motion .spk-face { transition: width .6s cubic-bezier(.22, 1, .36, 1); }
+  .spk-motion .spk-face img { transition: height .6s cubic-bezier(.22, 1, .36, 1), bottom .6s cubic-bezier(.22, 1, .36, 1), width .6s cubic-bezier(.22, 1, .36, 1), top .6s cubic-bezier(.22, 1, .36, 1); }
+  .spk-motion .spk-card.is-open .spk-info { transition: opacity .3s ease .28s; }
+}
+
+@media (max-width: 1000px) {
+  .spk-awards { grid-template-columns: 1fr; }
+  .spk-award { grid-template-columns: minmax(0, 1fr) 262px; min-height: 0; }
+  .spk-head { grid-template-columns: 1fr; }
+  .spk-head p { justify-self: start; }
+}
+@media (max-width: 640px) {
+  .speakers { padding: 52px 0 48px; }
+  .spk-head { margin-bottom: 28px; }
+  .spk-award { grid-template-columns: 1fr; gap: 0; padding: 22px 22px 0; }
+  .spk-award-copy { padding-bottom: 20px; }
+  .spk-pop { width: min(74%, 250px); justify-self: center; margin-bottom: 22px; }
+}
