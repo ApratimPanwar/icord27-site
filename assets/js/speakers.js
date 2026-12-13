@@ -21,7 +21,6 @@
   }
   cards.forEach(function (card) {
     var b = card.querySelector(".spk-face"), t;
-    b.addEventListener("click", function () { open(card); });
     b.addEventListener("focus", function () { if (b.matches(":focus-visible")) open(card); });
     if (canHover) {
       // short delay: crossing the gallery does not open every panel on the way
@@ -33,11 +32,16 @@
   open(current());
   wide.addEventListener("change", function () { open(current()); });
 
-  // Bio and abstract pop-ups (native dialogs: Escape closes, focus returns to the button)
-  [].forEach.call(root.querySelectorAll(".spk-more"), function (b) {
-    b.addEventListener("click", function () {
-      var d = document.getElementById(b.getAttribute("data-bio"));
-      b.focus(); // Safari does not focus a clicked button
+  // Clicking anywhere on an open card shows the talk and speaker details.
+  // Native dialogs: Escape closes, focus returns to the "About the talk" button.
+  [].forEach.call(root.querySelectorAll(".spk-award, .spk-card"), function (card) {
+    var more = card.querySelector(".spk-more");
+    card.addEventListener("click", function () {
+      // Wide gallery: a click on a closed panel (touch, or a very quick click) opens the panel first
+      if (wide.matches && card.classList.contains("spk-card") && !card.classList.contains("is-open")) { open(card); return; }
+      if (String(window.getSelection())) return; // the visitor is selecting text
+      var d = document.getElementById(more.getAttribute("data-bio"));
+      more.focus({ preventScroll: true }); // Safari does not focus a clicked button
       d.showModal();
       d.scrollTop = 0;
     });
