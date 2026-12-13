@@ -61,12 +61,15 @@
   root.classList.add("spk-motion");
   gsap.registerPlugin(ScrollTrigger);
 
-  var h2 = root.querySelector("h2");
-  var words = h2;
-  if (window.SplitText) { gsap.registerPlugin(SplitText); words = SplitText.create(h2, { type: "words", aria: "auto" }).words; }
-  gsap.timeline({ scrollTrigger: { trigger: root, start: "top 78%", once: true }, defaults: { ease: "power3.out" } })
-    .from(words, { y: 34, opacity: 0, rotation: 4, transformOrigin: "0% 100%", duration: .8, stagger: .07 })
-    .from(".spk-head p", { y: 16, opacity: 0, duration: .6 }, .3);
+  if (window.SplitText) gsap.registerPlugin(SplitText);
+  // Each part (awards, keynotes) has its own heading, revealed as it scrolls in
+  [].forEach.call(root.querySelectorAll(".spk-head"), function (head) {
+    var h2 = head.querySelector("h2");
+    var words = window.SplitText ? SplitText.create(h2, { type: "words", aria: "auto" }).words : h2;
+    gsap.timeline({ scrollTrigger: { trigger: head, start: "top 84%", once: true }, defaults: { ease: "power3.out" } })
+      .from(words, { y: 34, opacity: 0, rotation: 4, transformOrigin: "0% 100%", duration: .8, stagger: .07 })
+      .from(head.querySelector("p"), { y: 16, opacity: 0, duration: .6 }, .3);
+  });
 
   [].forEach.call(root.querySelectorAll(".spk-award"), function (card, i) {
     var q = gsap.utils.selector(card);

@@ -25,7 +25,7 @@
 
     <!-- ICoRD'27 brand layer -->
     <link href="assets/css/brand.css?v=18" rel="stylesheet">
-    <link href="assets/css/speakers.css?v=6" rel="stylesheet">
+    <link href="assets/css/speakers.css?v=7" rel="stylesheet">
   </head>
   <body class="brand">
     <a class="sr-only sr-only-focusable" href="#main">Skip to content</a>
@@ -120,12 +120,12 @@
 
       </section>
 
-      <!-- ============ SPEAKERS: ICONNN awardees + keynote gallery (assets/css/speakers.css, assets/js/speakers.js) ============ -->
-      <section class="speakers" id="speakers" aria-labelledby="speakers-title">
+      <!-- ============ SPEAKERS: ICONNN Awards, then keynote speakers (assets/css/speakers.css, assets/js/speakers.js) ============ -->
+      <section class="speakers" id="speakers" aria-labelledby="awards-title">
         <div class="wrap">
           <div class="spk-head">
-            <h2 id="speakers-title">ICONNN awardees and keynote speakers</h2>
-            <p>Two ICONNN awardees and six keynote speakers join us in Bengaluru, across the first three days of ICoRD&rsquo;27.</p>
+            <h2 id="awards-title">ICONNN Awards 2027</h2>
+            <p>The award honours outstanding contributions to design science and education. Two people receive it at each ICoRD, and each gives an award talk.</p>
           </div>
 
           <ul class="spk-awards">
@@ -134,6 +134,7 @@
                 <span class="spk-tag">ICONNN awardee</span>
                 <h3>Professor Debkumar Chakrabarti</h3>
                 <p class="spk-affil">Distinguished Professor, UPES. President, Indian Society of Ergonomics</p>
+                <p class="spk-kind">Award talk</p>
                 <p class="spk-talk">Ergonomics / Human Factors Application and Education in Design in India</p>
                 <p class="spk-day">6 January 2027</p>
                 <button type="button" class="spk-more" data-bio="bio-debkumar" aria-haspopup="dialog" aria-label="About the talk, Professor Debkumar Chakrabarti">About the talk<span class="spk-arrow" aria-hidden="true">&rarr;</span></button>
@@ -145,6 +146,7 @@
                 <span class="spk-tag">ICONNN awardee</span>
                 <h3>Professor Luciënne Blessing</h3>
                 <p class="spk-affil">Independent scholar, formerly Singapore University of Technology and Design</p>
+                <p class="spk-kind">Award talk</p>
                 <p class="spk-talk">DRM: 25 years of teaching design research methodology</p>
                 <p class="spk-day">6 January 2027</p>
                 <button type="button" class="spk-more" data-bio="bio-blessing" aria-haspopup="dialog" aria-label="About the talk, Professor Luciënne Blessing">About the talk<span class="spk-arrow" aria-hidden="true">&rarr;</span></button>
@@ -153,7 +155,11 @@
             </li>
           </ul>
 
-          <ul class="spk-rail">
+          <div class="spk-head spk-head-keynotes">
+            <h2 id="keynotes-title">Keynote speakers</h2>
+            <p>Six keynote speakers join us in Bengaluru, across the first three days of ICoRD&rsquo;27.</p>
+          </div>
+          <ul class="spk-rail" aria-labelledby="keynotes-title">
             <li class="spk-card is-magenta">
               <h3><button type="button" class="spk-face" aria-controls="spk-gero"><img src="assets/images/speakers/gero.webp?v=3" width="669" height="760" alt=""><span class="spk-name"><small>Professor</small> John S. Gero</span></button></h3>
               <div class="spk-info" id="spk-gero">
@@ -228,6 +234,7 @@
               </div>
             </div>
             <div class="spk-dialog-body">
+              <p class="spk-kind">Award talk</p>
               <p class="spk-talk">Ergonomics / Human Factors Application and Education in Design in India</p>
               <h4>Abstract</h4>
               <p>Effective innovation and design must balance universal standardization with context-specific ergonomic applications. Achieving this balance helps ensure equitable access for diverse user groups and supports the development of usable, inclusive products and systems. Despite its importance, ergonomics and human factors remain underrepresented in Indian design education. They are often treated as supporting subjects with limited curricular depth, resulting in superficial exposure that constrains the development of specialized expertise. To address diverse human needs and improve human-centred design outcomes, India must strengthen its academic and research infrastructure in Design Ergonomics. Dedicated educational programmes and robust research platforms can build advanced capabilities, close usability gaps, and support contextually relevant inclusive product development.</p>
@@ -247,6 +254,7 @@
               </div>
             </div>
             <div class="spk-dialog-body">
+              <p class="spk-kind">Award talk</p>
               <p class="spk-talk">DRM: 25 years of teaching design research methodology</p>
               <h4>Abstract</h4>
               <p>The Design Research Methodology (DRM) has been taught for over 25 years, starting as a summer school for PhD students and – after the publication of the book in 2009 – also in other forms. The methodology is now taught by faculty in various institutions, and it has become the go-to textbook for doing design research, not only in our own discipline as citations show. In this keynote, I will share with you the development of DRM, focusing on the feedback of the students, and our own reflections and learnings of an exciting decades-long journey.</p>
@@ -444,7 +452,7 @@
                 <li>Invited/keynote presentations from eminent international experts and practitioners</li>
                 <li>Presentations of refereed papers as podium, poster, panel or theme presentations</li>
                 <li>Presentations on perspectives from industry and studies in practice</li>
-                <li>Presentation of ICoNNN Awards and Keynotes</li>
+                <li>Presentation of ICONNN Awards, with talks by the awardees</li>
                 <li>Doctoral Symposium</li>
                 <li>Networking Sessions for Young researchers</li>
                 <li>Workshop Sessions</li>
@@ -714,6 +722,6 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
     <script src="assets/js/icord-pattern.js?v=4"></script>
     <script src="assets/js/brand-motion.js?v=8"></script>
-    <script src="assets/js/speakers.js?v=4"></script>
+    <script src="assets/js/speakers.js?v=5"></script>
   </body>
 </html>

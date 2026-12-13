@@ -9,6 +9,7 @@
 .speakers h2, .speakers h3, .speakers p { margin: 0; }
 .spk-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; margin-bottom: 40px; }
 .spk-head h2 { font: 800 clamp(2.1rem, 4vw, 3.6rem)/1.06 var(--font-sans); letter-spacing: -.03em; color: #fff; }
+.spk-head-keynotes { margin: 68px 0 32px; }
 .spk-head p { color: var(--soft); font-size: 1.08rem; max-width: 46ch; justify-self: end; }
 
 .spk-tag { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; border-radius: 999px; padding: 6px 14px; font: 700 .86rem/1.3 var(--font-sans); background: var(--lime); color: var(--ink); }
@@ -21,7 +22,10 @@
 .spk-award h3 { font: 800 clamp(1.5rem, 2.1vw, 1.95rem)/1.12 var(--font-sans); letter-spacing: -.02em; margin: 18px 0 8px; }
 .spk-affil { font-size: .95rem; line-height: 1.45; color: var(--muted); }
 .spk-talk { font: 700 1.1rem/1.35 var(--font-title); }
-.spk-award .spk-talk { margin: 18px 0 14px; }
+.spk-kind { font: 700 .95rem/1.3 var(--font-sans); color: var(--magenta-ink); }
+.is-teal .spk-kind { color: var(--teal-ink); }
+.spk-award .spk-kind { margin-top: 18px; }
+.spk-award .spk-talk { margin: 4px 0 14px; }
 .spk-award .spk-day { margin-top: auto; color: var(--magenta-ink); }
 .spk-award.is-teal .spk-day { color: var(--teal-ink); }
 /* The head rises out of the circle; the shoulders are clipped by it */
@@ -113,6 +117,7 @@ html:has(.spk-dialog[open]) { overflow: hidden; }
   .spk-dialog-body { padding: 18px 22px 28px; }
   .speakers { padding: 52px 0 48px; }
   .spk-head { margin-bottom: 28px; }
+  .spk-head-keynotes { margin: 48px 0 24px; }
   .spk-award { grid-template-columns: 1fr; gap: 0; padding: 22px 22px 0; }
   .spk-award-copy { padding-bottom: 20px; }
   .spk-pop { width: min(74%, 250px); justify-self: center; margin-bottom: 22px; }
