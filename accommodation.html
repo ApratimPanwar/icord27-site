@@ -1,4 +1,16 @@
 <meta http-equiv="Cache-control" content="no-cache">
+<style>
+  /* Guest house photos: a sideways-scrolling strip on each card (no JavaScript needed) */
+  #icord-sections .stay-grid.stay-rooms { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); margin: 16px 0; }
+  #icord-sections .stay-card.has-photos { min-width: 0; overflow: hidden; }
+  #icord-sections ul.stay-photos { display: flex; gap: 8px; margin: -20px -22px 0; padding: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; list-style: none; }
+  #icord-sections ul.stay-photos > li { flex: 0 0 88%; margin: 0; padding: 0; scroll-snap-align: start; }
+  #icord-sections ul.stay-photos > li::before { content: none; }
+  #icord-sections ul.stay-photos a { display: block; }
+  #icord-sections ul.stay-photos a:focus-visible { outline-offset: -4px; }
+  #icord-sections ul.stay-photos img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; background: #e2dfd8; }
+  #icord-sections .stay-count { margin: 0; font-size: .85rem; color: var(--muted); }
+</style>
 <div class="row featurette">
   <div id="icord-accommodation" class="col-md-12">
     <h2 class="featurette-heading">Accommodation</h2>
@@ -8,14 +20,47 @@
     </h4>
     <div class="stay-iisc" style="border-left-color:#c2185b;background:#fbeef3;">
       <p><strong>Request form opens Wednesday, 16 December 2026 at 12:00 noon IST and closes Thursday, 17 December 2026 at 12:00 noon IST.</strong> The link will appear here when the form opens. Rooms are allotted in the order requests arrive, so please apply early.</p>
-      <!-- TODO: add the Google Form link here, then the guest house photos just below it -->
+      <!-- TODO: add the Google Form link here -->
       <p>Rooms are for registered ICoRD’27 participants, for 5 nights from 5 to 10 January 2027. Prices are per person for the 5 nights, including taxes, and cover the room and the campus bus within IISc on the conference days (6 to 9 January). Food and laundry are not included.</p>
     </div>
-    <div class="stay-grid">
-      <article class="stay-card tier-4"><h3 class="stay-name">Centenary Visitors’ House (CVH)</h3><p class="stay-address">For faculty</p><dl class="stay-facts"><div><dt>Rooms</dt><dd>6 studio rooms, single occupancy</dd></div><div><dt>Check-in / out</dt><dd>12:00 noon IST, 5 Jan / 12:00 noon IST, 10 Jan 2027</dd></div><div><dt>Price</dt><dd>₹9,500 for 5 nights</dd></div></dl></article>
-      <article class="stay-card tier-4"><h3 class="stay-name">Main Guest House (MGH)</h3><p class="stay-address">For faculty</p><dl class="stay-facts"><div><dt>Rooms</dt><dd>4 non-AC rooms, single occupancy</dd></div><div><dt>Check-in / out</dt><dd>12:00 noon IST, 5 Jan / 12:00 noon IST, 10 Jan 2027</dd></div><div><dt>Price</dt><dd>₹12,000 for 5 nights</dd></div></dl></article>
-      <article class="stay-card tier-4"><h3 class="stay-name">Hoysala Guest House</h3><p class="stay-address">For students</p><dl class="stay-facts"><div><dt>Rooms</dt><dd>7 rooms, single occupancy</dd></div><div><dt>Check-in / out</dt><dd>08:00 IST, 5 Jan / 08:00 IST, 10 Jan 2027</dd></div><div><dt>Price</dt><dd>₹8,000 for 5 nights</dd></div></dl></article>
-      <article class="stay-card tier-4"><h3 class="stay-name">Jawahar Visitors’ House</h3><p class="stay-address">For students</p><dl class="stay-facts"><div><dt>Rooms</dt><dd>10 rooms, shared by two people</dd></div><div><dt>Check-in / out</dt><dd>Charged in 24-hour cycles from check-in</dd></div><div><dt>Price</dt><dd>₹5,500 for 5 nights</dd></div></dl></article>
+    <div class="stay-grid stay-rooms">
+      <article class="stay-card tier-4 has-photos">
+        <ul class="stay-photos" aria-label="Photos of Centenary Visitors’ House (CVH)">
+          <li><a href="assets/images/stay/cvh-1.webp" target="_blank" rel="noopener" title="Bedroom with a double bed (opens the full photo)"><img src="assets/images/stay/cvh-1.webp" width="1400" height="1050" loading="lazy" style="object-position:50% 60%" alt="Centenary Visitors’ House (CVH): bedroom with a double bed"></a></li>
+          <li><a href="assets/images/stay/cvh-2.webp" target="_blank" rel="noopener" title="Sitting area with sofa, chairs and a small dining table (opens the full photo)"><img src="assets/images/stay/cvh-2.webp" width="1400" height="1050" loading="lazy" style="object-position:50% 60%" alt="Centenary Visitors’ House (CVH): sitting area with sofa, chairs and a small dining table"></a></li>
+          <li><a href="assets/images/stay/cvh-3.webp" target="_blank" rel="noopener" title="Kitchenette with sink and fridge (opens the full photo)"><img src="assets/images/stay/cvh-3.webp" width="1400" height="1050" loading="lazy" style="object-position:50% 50%" alt="Centenary Visitors’ House (CVH): kitchenette with sink and fridge"></a></li>
+          <li><a href="assets/images/stay/cvh-4.webp" target="_blank" rel="noopener" title="Balcony overlooking trees (opens the full photo)"><img src="assets/images/stay/cvh-4.webp" width="1050" height="1400" loading="lazy" style="object-position:50% 50%" alt="Centenary Visitors’ House (CVH): balcony overlooking trees"></a></li>
+          <li><a href="assets/images/stay/cvh-5.webp" target="_blank" rel="noopener" title="Bathroom (opens the full photo)"><img src="assets/images/stay/cvh-5.webp" width="1050" height="1400" loading="lazy" style="object-position:50% 70%" alt="Centenary Visitors’ House (CVH): bathroom"></a></li>
+        </ul>
+        <p class="stay-count">5 photos, scroll sideways</p>
+        <h3 class="stay-name">Centenary Visitors’ House (CVH)</h3><p class="stay-address">For faculty</p><dl class="stay-facts"><div><dt>Rooms</dt><dd>6 studio rooms, single occupancy</dd></div><div><dt>Check-in / out</dt><dd>12:00 noon IST, 5 Jan / 12:00 noon IST, 10 Jan 2027</dd></div><div><dt>Price</dt><dd>₹9,500 for 5 nights</dd></div></dl></article>
+      <article class="stay-card tier-4 has-photos">
+        <ul class="stay-photos" aria-label="Photos of Main Guest House (MGH)">
+          <li><a href="assets/images/stay/mgh-1.webp" target="_blank" rel="noopener" title="Bedroom with a double bed (opens the full photo)"><img src="assets/images/stay/mgh-1.webp" width="787" height="1400" loading="lazy" style="object-position:50% 62%" alt="Main Guest House (MGH): bedroom with a double bed"></a></li>
+          <li><a href="assets/images/stay/mgh-2.webp" target="_blank" rel="noopener" title="Desk, armchair and wall-mounted TV (opens the full photo)"><img src="assets/images/stay/mgh-2.webp" width="787" height="1400" loading="lazy" style="object-position:50% 70%" alt="Main Guest House (MGH): desk, armchair and wall-mounted TV"></a></li>
+          <li><a href="assets/images/stay/mgh-3.webp" target="_blank" rel="noopener" title="Wardrobe and luggage rack (opens the full photo)"><img src="assets/images/stay/mgh-3.webp" width="787" height="1400" loading="lazy" style="object-position:50% 50%" alt="Main Guest House (MGH): wardrobe and luggage rack"></a></li>
+          <li><a href="assets/images/stay/mgh-4.webp" target="_blank" rel="noopener" title="Bathroom with a glass shower partition (opens the full photo)"><img src="assets/images/stay/mgh-4.webp" width="787" height="1400" loading="lazy" style="object-position:50% 62%" alt="Main Guest House (MGH): bathroom with a glass shower partition"></a></li>
+        </ul>
+        <p class="stay-count">4 photos, scroll sideways</p>
+        <h3 class="stay-name">Main Guest House (MGH)</h3><p class="stay-address">For faculty</p><dl class="stay-facts"><div><dt>Rooms</dt><dd>4 non-AC rooms, single occupancy</dd></div><div><dt>Check-in / out</dt><dd>12:00 noon IST, 5 Jan / 12:00 noon IST, 10 Jan 2027</dd></div><div><dt>Price</dt><dd>₹12,000 for 5 nights</dd></div></dl></article>
+      <article class="stay-card tier-4 has-photos">
+        <ul class="stay-photos" aria-label="Photos of Hoysala Guest House">
+          <li><a href="assets/images/stay/hoysala-1.webp" target="_blank" rel="noopener" title="Bedroom with a single bed (opens the full photo)"><img src="assets/images/stay/hoysala-1.webp" width="508" height="1101" loading="lazy" style="object-position:50% 78%" alt="Hoysala Guest House: bedroom with a single bed"></a></li>
+          <li><a href="assets/images/stay/hoysala-2.webp" target="_blank" rel="noopener" title="Desk and chair by the window (opens the full photo)"><img src="assets/images/stay/hoysala-2.webp" width="507" height="1100" loading="lazy" style="object-position:50% 75%" alt="Hoysala Guest House: desk and chair by the window"></a></li>
+          <li><a href="assets/images/stay/hoysala-3.webp" target="_blank" rel="noopener" title="Bathroom with water heater (opens the full photo)"><img src="assets/images/stay/hoysala-3.webp" width="509" height="1104" loading="lazy" style="object-position:50% 75%" alt="Hoysala Guest House: bathroom with water heater"></a></li>
+        </ul>
+        <p class="stay-count">3 photos, scroll sideways</p>
+        <h3 class="stay-name">Hoysala Guest House</h3><p class="stay-address">For students</p><dl class="stay-facts"><div><dt>Rooms</dt><dd>7 rooms, single occupancy</dd></div><div><dt>Check-in / out</dt><dd>08:00 IST, 5 Jan / 08:00 IST, 10 Jan 2027</dd></div><div><dt>Price</dt><dd>₹8,000 for 5 nights</dd></div></dl></article>
+      <article class="stay-card tier-4 has-photos">
+        <ul class="stay-photos" aria-label="Photos of Jawahar Visitors’ House">
+          <li><a href="assets/images/stay/jawahar-1.webp" target="_blank" rel="noopener" title="Shared bedroom with two beds (opens the full photo)"><img src="assets/images/stay/jawahar-1.webp" width="467" height="1013" loading="lazy" style="object-position:50% 62%" alt="Jawahar Visitors’ House: shared bedroom with two beds"></a></li>
+          <li><a href="assets/images/stay/jawahar-2.webp" target="_blank" rel="noopener" title="The two beds (opens the full photo)"><img src="assets/images/stay/jawahar-2.webp" width="473" height="1024" loading="lazy" style="object-position:50% 66%" alt="Jawahar Visitors’ House: the two beds"></a></li>
+          <li><a href="assets/images/stay/jawahar-3.webp" target="_blank" rel="noopener" title="Chairs and study desk (opens the full photo)"><img src="assets/images/stay/jawahar-3.webp" width="484" height="1049" loading="lazy" style="object-position:50% 70%" alt="Jawahar Visitors’ House: chairs and study desk"></a></li>
+          <li><a href="assets/images/stay/jawahar-4.webp" target="_blank" rel="noopener" title="Wardrobes along the entrance (opens the full photo)"><img src="assets/images/stay/jawahar-4.webp" width="487" height="1055" loading="lazy" style="object-position:50% 50%" alt="Jawahar Visitors’ House: wardrobes along the entrance"></a></li>
+          <li><a href="assets/images/stay/jawahar-5.webp" target="_blank" rel="noopener" title="Bathroom (opens the full photo)"><img src="assets/images/stay/jawahar-5.webp" width="467" height="1013" loading="lazy" style="object-position:50% 78%" alt="Jawahar Visitors’ House: bathroom"></a></li>
+        </ul>
+        <p class="stay-count">5 photos, scroll sideways</p>
+        <h3 class="stay-name">Jawahar Visitors’ House</h3><p class="stay-address">For students</p><dl class="stay-facts"><div><dt>Rooms</dt><dd>10 rooms, shared by two people</dd></div><div><dt>Check-in / out</dt><dd>Charged in 24-hour cycles from check-in</dd></div><div><dt>Price</dt><dd>₹5,500 for 5 nights</dd></div></dl></article>
     </div>
     <div class="stay-iisc"><ul style="list-style:disc;padding-left:20px;margin:0;">
       <li>“Faculty” means Professors, Associate Professors and Assistant Professors.</li>
