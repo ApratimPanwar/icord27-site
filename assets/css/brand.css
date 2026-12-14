@@ -131,9 +131,7 @@ body.brand :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px;
 .site-nav a.nav-link-brand:hover::after,
 .site-nav a.nav-link-brand.active-item::after { transform: scaleX(1); }
 .site-nav a.nav-link-brand.active-item { font-weight: 700; }
-.site-nav menu a.nav-hi { background: #e0f3a8; border-radius: 8px; font-weight: 600; }
-.site-nav menu a.nav-hi:hover { background: #d3ee84; }
-.site-nav > menu > li:has(> a.nav-hi) { margin-right: 4px; }
+.site-nav menu a.nav-hi { font-weight: 700; }
 .header-cta { flex: none; }
 .nav-toggle {
   display: none; margin-left: auto; width: 46px; height: 46px; border-radius: 50%;
@@ -257,13 +255,12 @@ body.brand :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px;
   transition: background-color .15s ease;
 }
 .quick-links a:hover { background: #fff; }
-.quick-links .ql-hi a { background: #e7f5bf; font-weight: 700; }
-.quick-links .ql-hi a:hover { background: #dcf19e; }
+.quick-links .ql-hi a { font-weight: 700; }
 .quick-links a:hover .sc-1, .quick-links a:hover .sc-2, .quick-links a:hover .sc-3 { transform: scale(1.2); }
 .quick-links a:hover .sc-2 { transition-delay: .06s; }
 .quick-links a:hover .sc-3 { transition-delay: .12s; }
-.quick-links a:hover .st-roof { transform: translateY(-5px); }
-.quick-links a:hover .st-moon { transform: scale(1.25); }
+.quick-links a:hover .st-pillow { transform: translateY(-4px) rotate(-6deg); }
+.quick-links a:hover .st-moon { transform: rotate(-18deg) scale(1.12); }
 .quick-links a .label { flex: 1; }
 .quick-links a .arrow { width: 22px; height: 22px; color: var(--magenta); transition: transform .15s ease; flex: none; }
 .quick-links a:hover .arrow { transform: translateX(4px); }
@@ -539,9 +536,6 @@ a.logo-tile:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px;
   .site-nav menu { flex-direction: column; align-items: stretch; gap: 0; }
   .site-nav a.nav-link-brand { font-size: 1.4rem; font-weight: 700; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .site-nav a.nav-link-brand::after { left: 0; right: auto; width: 40px; bottom: 10px; }
-  .site-nav menu a.nav-hi { padding-left: 14px; margin: 6px 0; font-weight: 700; }
-  .site-nav > menu > li:has(> a.nav-hi) { margin-right: 0; }
-  .site-nav menu a.nav-hi::after { left: 14px; }
   .nav-open { overflow: hidden; }
   /* backdrop-filter would make the header the containing block of the fixed drawer */
   .nav-open .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--paper); }
