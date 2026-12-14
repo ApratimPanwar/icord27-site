@@ -42,18 +42,19 @@
         </a>
 
         <!-- Main menu. To add a page (e.g. Travel & Stay): add one <li data-nav-item> below
-             with data-section="<file name without .html>". Links that don't fit move into "More". -->
+             with data-section="<file name without .html>". Links that don't fit move into "More";
+             add data-in-more to keep a link there on every desktop width. -->
         <nav class="site-nav" id="site-nav" aria-label="Main">
           <menu id="nav-list">
             <li data-nav-item><a id="a-overview" class="nav-link-brand" href="#overview" data-section="overview">Overview</a></li>
             <li data-nav-item><a id="a-schedule" class="nav-link-brand" href="#schedule" data-section="schedule">Schedule</a></li>
-            <li data-nav-item><a id="a-call" class="nav-link-brand" href="#call" data-section="call">Call for Papers</a></li>
-            <li data-nav-item><a id="a-dates" class="nav-link-brand" href="#dates" data-section="dates">Important Dates</a></li>
-            <li data-nav-item><a id="a-submission" class="nav-link-brand" href="#submission" data-section="submission">Submission</a></li>
-            <li data-nav-item><a id="a-organisation" class="nav-link-brand" href="#organisation" data-section="organisation">Organisation</a></li>
             <li data-nav-item><a id="a-accommodation" class="nav-link-brand" href="#accommodation" data-section="accommodation">Accommodation</a></li>
+            <li data-nav-item><a id="a-dates" class="nav-link-brand" href="#dates" data-section="dates">Important Dates</a></li>
+            <li data-nav-item><a id="a-organisation" class="nav-link-brand" href="#organisation" data-section="organisation">Organisation</a></li>
             <li data-nav-item><a id="a-registration" class="nav-link-brand" href="https://www.descin.in/icord27/registration">Registration</a></li>
             <li data-nav-item><a id="a-contact" class="nav-link-brand" href="#contact" data-section="contact">Contact</a></li>
+            <li data-nav-item data-in-more><a id="a-call" class="nav-link-brand" href="#call" data-section="call">Call for Papers</a></li>
+            <li data-nav-item data-in-more><a id="a-submission" class="nav-link-brand" href="#submission" data-section="submission">Submission</a></li>
             <li class="nav-more" id="nav-more" hidden>
               <button type="button" class="nav-more-btn" id="nav-more-btn" aria-expanded="false" aria-controls="nav-more-menu">More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
               <menu class="nav-more-menu" id="nav-more-menu"></menu>
@@ -592,8 +593,9 @@
             }
             navMore.hidden = true;
             if (drawerQuery.matches) return; // the mobile drawer lists every link
-            if (navList.scrollWidth <= navEl.clientWidth) return;
             navMore.hidden = false;
+            // Links marked data-in-more always sit under "More"; others join them only if space runs out
+            navList.querySelectorAll(':scope > li[data-in-more]').forEach(function (li) { navMoreMenu.appendChild(li); });
             var items = navList.querySelectorAll(':scope > li[data-nav-item]');
             for (var i = items.length - 1; i >= 0 && navList.scrollWidth > navEl.clientWidth; i--) {
                 navMoreMenu.insertBefore(items[i], navMoreMenu.firstChild);
