@@ -66,14 +66,49 @@
   }
   #icord-sections .sch-graphic { display: block; margin: 14px 0 0; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
   #icord-sections .sch-graphic img { display: block; width: 100%; height: auto; }
+  /* Compact layout: intro and paper finder side by side, one line per simple item */
+  #icord-sections .sch-item { grid-template-columns: 124px minmax(0, 1fr); gap: 14px; padding: 9px 0; }
+  #icord-sections .sch-item.is-break { padding: 5px 0; }
+  #icord-sections .sch-time { white-space: nowrap; }
+  #icord-sections .sch-time time { display: inline; font-size: 1.05rem; }
+  #icord-sections .sch-time span { margin-left: 4px; font-size: .88rem; }
+  #icord-sections .sch-body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+  #icord-sections .sch-body h4 { font-size: 1.08rem; }
+  #icord-sections .sch-body > p { padding-left: 0; font-size: .95rem; }
+  #icord-sections .sch-body > ul { flex: 0 0 100%; min-width: 0; }
+  #icord-sections ul.sch-rooms { margin: 7px 0 3px; }
+  #icord-sections ul.sch-talks { margin: 7px 0 3px; gap: 8px; }
+  #icord-sections ul.sch-talks > li { padding: 10px 14px; }
+  #icord-sections ul.sch-talks span { font-size: .95rem; line-height: 1.35; }
+  #icord-sections .sch-day h3 { font-size: 1.25rem; margin: 14px 0 8px; }
+  #icord-sections .sch-tabs { padding: 8px 0; }
+  #icord-sections .sch-tabs button { min-height: 44px; padding: 5px 14px; border-radius: 12px; }
+  #icord-sections .sch-tabs b { font-size: 1.25rem; }
+  #icord-sections .sch-lead { margin: 0 0 14px; }
+  #icord-sections .sch-actions { margin: 0; }
+  #icord-sections .sch-find { margin: 0; padding: 14px 16px; border-radius: var(--radius-sm); background: var(--card); }
+  #icord-sections .sch-find div { max-width: none; }
+  #icord-sections .sch-find p { min-height: 0; margin: 8px 0 0; font-size: .95rem; line-height: 1.4; }
+  #icord-sections .sch-find p:empty { display: none; }
+  #icord-sections .sch-top { display: grid; gap: 18px; margin: 0 0 14px; }
+  #icord-sections .sch-topics div { padding: 6px 0; }
+  @media (min-width: 900px) {
+    #icord-sections .sch-top { grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; align-items: start; }
+    #icord-sections ul.sch-talks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1180px) {
+    #icord-sections ul.sch-rooms { row-gap: 0; }
+    #icord-sections ul.sch-rooms > li { padding: 9px 10px; row-gap: 2px; }
+    #icord-sections .sch-ids ul { margin-top: 4px; gap: 3px; }
+    #icord-sections .sch-ids li { padding: 0; min-width: 46px; }
+  }
   @media (max-width: 640px) {
     #icord-sections .sch-tabs { gap: 6px; }
     #icord-sections .sch-tabs button { flex-direction: column; align-items: center; gap: 0; padding: 8px 2px; font-size: .78rem; }
     #icord-sections .sch-tabs b { font-size: 1.3rem; }
     #icord-sections .sch-actions .btn-brand { flex: 1 1 100%; justify-content: center; }
-    #icord-sections .sch-item { grid-template-columns: 58px minmax(0, 1fr); gap: 12px; }
-    #icord-sections .sch-time time { font-size: 1.05rem; }
-    #icord-sections .sch-time span { font-size: .8rem; }
+    #icord-sections .sch-item { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    #icord-sections .sch-time time { font-size: 1rem; }
     #icord-sections ul.sch-rooms, #icord-sections ul.sch-talks { margin-left: 0; }
     #icord-sections ul.sch-rooms { grid-template-columns: 1fr; gap: 6px; }
     #icord-sections ul.sch-talks > li { grid-template-columns: 24px minmax(0, 1fr); align-items: start; }
@@ -83,16 +118,20 @@
 <div class="row featurette">
   <div id="icord-schedule" class="col-md-12">
     <h2 class="featurette-heading">Tentative schedule</h2>
+    <div class="sch-top">
+    <div>
     <p class="sch-lead">The full programme as of 14 December 2026, with the room and paper IDs for every session. Times, rooms and sessions may still change. All times are IST. Session chairs will be announced.</p>
     <div class="sch-actions">
       <a class="btn-brand btn-primary-brand" href="assets/data/ICoRD27_Schedule_Detailed.pdf" target="_blank" rel="noopener">Full schedule with paper IDs (PDF) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg></a>
       <a class="btn-brand btn-outline-brand" href="assets/data/ICoRD27_Schedule_Tentative.pdf" target="_blank" rel="noopener">One-page overview (PDF) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg></a>
+    </div>
     </div>
     <form class="sch-find" id="sch-find" role="search">
       <label for="sch-id">Find your paper</label>
       <div><input id="sch-id" type="text" inputmode="numeric" autocomplete="off" placeholder="Paper ID, e.g. 206"><button type="submit">Find</button></div>
       <p id="sch-found" role="status"></p>
     </form>
+    </div>
     <div class="sch-days">
       <div class="sch-tabs" role="tablist" aria-label="Conference days"><button type="button" role="tab" id="sch-tab-6" aria-controls="sch-day-6" data-day="2027-01-06"><b>6</b><span>Wednesday</span></button><button type="button" role="tab" id="sch-tab-7" aria-controls="sch-day-7" data-day="2027-01-07"><b>7</b><span>Thursday</span></button><button type="button" role="tab" id="sch-tab-8" aria-controls="sch-day-8" data-day="2027-01-08"><b>8</b><span>Friday</span></button><button type="button" role="tab" id="sch-tab-9" aria-controls="sch-day-9" data-day="2027-01-09"><b>9</b><span>Saturday</span></button></div>
       <section class="sch-day" id="sch-day-6" data-name="Wednesday 6 January" role="tabpanel" aria-labelledby="sch-tab-6">
