@@ -1,0 +1,183 @@
+<meta http-equiv="Cache-control" content="no-cache">
+<style>
+  /* Schedule page: day tabs, one time line per day, rooms shown for every paper session */
+  #icord-sections .sch-lead { max-width: 62ch; margin: 0 0 18px; }
+  #icord-sections .sch-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 32px; }
+  #icord-sections .sch-tabs { position: sticky; top: var(--header-h); z-index: 5; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 10px 0; background: var(--paper); }
+  #icord-sections .sch-tabs button { display: flex; align-items: baseline; gap: 10px; min-height: 52px; padding: 10px 16px; border: 2px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); font: 600 1rem/1.2 var(--font-sans); cursor: pointer; text-align: left; }
+  #icord-sections .sch-tabs button:hover { border-color: var(--ink); }
+  #icord-sections .sch-tabs b { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  #icord-sections .sch-tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  #icord-sections .sch-tabs button[aria-selected="true"] b { color: var(--lime); }
+  #icord-sections .sch-day[hidden] { display: none; }
+  #icord-sections .sch-day h3 { font-size: 1.45rem; font-weight: 800; letter-spacing: -.01em; margin: 26px 0 14px; }
+  #icord-sections ol.sch-list { list-style: none; margin: 0; padding: 0; }
+  #icord-sections .sch-item { --c: var(--muted); display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 20px; margin: 0; padding: 16px 0; border-top: 1px solid var(--line); }
+  #icord-sections .sch-item p { margin: 0; }
+  #icord-sections .sch-time time { display: block; font: 700 1.2rem/1.3 var(--font-sans); font-variant-numeric: tabular-nums; }
+  #icord-sections .sch-time span { font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  #icord-sections .sch-body h4 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.15rem; line-height: 1.4; }
+  #icord-sections .sch-body h4::before { content: ""; flex: none; width: 12px; height: 12px; background: var(--c); }
+  #icord-sections .sch-body > p { padding-left: 22px; color: var(--muted); font-size: .98rem; }
+  #icord-sections .is-key { --c: var(--magenta); }
+  #icord-sections .is-key .sch-body h4::before, #icord-sections .is-eve .sch-body h4::before { border-radius: 50%; }
+  #icord-sections .is-paper { --c: var(--teal); }
+  #icord-sections .is-work { --c: var(--green); }
+  #icord-sections .is-work .sch-body h4::before { width: 14px; margin-left: -1px; margin-right: -1px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  #icord-sections .is-eve { --c: var(--ink); }
+  #icord-sections .is-break { padding: 10px 0; }
+  #icord-sections .is-break .sch-time time { font-size: 1rem; }
+  #icord-sections .is-break h4 { font-size: 1rem; font-weight: 600; color: var(--muted); }
+  #icord-sections .is-break h4::before { opacity: .45; }
+  #icord-sections ul.sch-rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 12px 0 4px 22px; padding: 0; }
+  #icord-sections ul.sch-rooms > li { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--card); line-height: 1.35; font-size: .95rem; }
+  #icord-sections ul.sch-rooms b { font-size: .88rem; color: var(--teal-ink); }
+  #icord-sections ul.sch-rooms small { margin-top: auto; padding-top: 4px; font-size: .86rem; color: var(--muted); }
+  #icord-sections ul.sch-rooms .is-ws b { color: #2c7a14; }
+  #icord-sections ul.sch-talks { margin: 8px 0 0 22px; padding: 0; display: grid; gap: 10px; }
+  #icord-sections ul.sch-talks > li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; margin: 0; padding: 14px 16px; border-radius: var(--radius-sm); background: var(--card); }
+  #icord-sections ul.sch-talks > li > b { font: 800 1.5rem/1 var(--font-sans); color: var(--magenta); }
+  #icord-sections ul.sch-talks strong { display: block; }
+  #icord-sections ul.sch-talks span { line-height: 1.4; }
+  #icord-sections ul.sch-talks button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--magenta-ink); font: 600 .95rem/1.2 var(--font-sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; white-space: nowrap; }
+  #icord-sections .sch-graphic { display: block; margin: 14px 0 0; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
+  #icord-sections .sch-graphic img { display: block; width: 100%; height: auto; }
+  @media (max-width: 640px) {
+    #icord-sections .sch-tabs { gap: 6px; }
+    #icord-sections .sch-tabs button { flex-direction: column; align-items: center; gap: 0; padding: 8px 2px; font-size: .78rem; }
+    #icord-sections .sch-tabs b { font-size: 1.3rem; }
+    #icord-sections .sch-actions .btn-brand { flex: 1 1 100%; justify-content: center; }
+    #icord-sections .sch-item { grid-template-columns: 58px minmax(0, 1fr); gap: 12px; }
+    #icord-sections .sch-time time { font-size: 1.05rem; }
+    #icord-sections .sch-time span { font-size: .8rem; }
+    #icord-sections ul.sch-rooms, #icord-sections ul.sch-talks { margin-left: 0; }
+    #icord-sections ul.sch-rooms { grid-template-columns: 1fr; gap: 6px; }
+    #icord-sections ul.sch-talks > li { grid-template-columns: 24px minmax(0, 1fr); align-items: start; }
+    #icord-sections ul.sch-talks button { grid-column: 2; justify-self: start; padding: 0; }
+  }
+</style>
+<div class="row featurette">
+  <div id="icord-schedule" class="col-md-12">
+    <h2 class="featurette-heading">Tentative schedule</h2>
+    <p class="sch-lead">Four days, eight keynotes, two panels, four workshop slots and 524 papers in seven parallel rooms. This is the schedule as of 14 December 2026. Times, rooms and sessions may still change. All times are IST.</p>
+    <div class="sch-actions">
+      <a class="btn-brand btn-primary-brand" href="assets/data/ICoRD27_Schedule_Tentative.pdf" target="_blank" rel="noopener">Download schedule (PDF) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg></a>
+    </div>
+    <div class="sch-days">
+      <div class="sch-tabs" role="tablist" aria-label="Conference days"><button type="button" role="tab" id="sch-tab-6" aria-controls="sch-day-6" data-day="2027-01-06"><b>6</b><span>Wednesday</span></button><button type="button" role="tab" id="sch-tab-7" aria-controls="sch-day-7" data-day="2027-01-07"><b>7</b><span>Thursday</span></button><button type="button" role="tab" id="sch-tab-8" aria-controls="sch-day-8" data-day="2027-01-08"><b>8</b><span>Friday</span></button><button type="button" role="tab" id="sch-tab-9" aria-controls="sch-day-9" data-day="2027-01-09"><b>9</b><span>Saturday</span></button></div>
+      <section class="sch-day" id="sch-day-6" role="tabpanel" aria-labelledby="sch-tab-6">
+        <h3>Wednesday 6 January: keynotes and first papers</h3>
+        <ol class="sch-list">
+          <li class="sch-item is-break"><p class="sch-time"><time>07:30</time><span>to 08:30</span></p><div class="sch-body"><h4>Registration</h4><p>J.N. Tata Auditorium.</p></div></li>
+          <li class="sch-item is-key"><p class="sch-time"><time>08:30</time><span>to 09:00</span></p><div class="sch-body"><h4>Inauguration</h4></div></li>
+          <li class="sch-item is-key"><p class="sch-time"><time>09:00</time><span>to 10:30</span></p><div class="sch-body"><h4>ICONNN keynotes</h4><ul class="sch-talks"><li><b>1</b><span><strong>Prof. Debkumar Chakrabarti</strong>Ergonomics / Human Factors Application and Education in Design in India</span><button type="button" data-talk="bio-debkumar" aria-label="About the talk by Prof. Debkumar Chakrabarti">About the talk</button></li><li><b>2</b><span><strong>Prof. Luciënne Blessing</strong>DRM: 25 years of teaching design research methodology</span><button type="button" data-talk="bio-blessing" aria-label="About the talk by Prof. Luciënne Blessing">About the talk</button></li></ul></div></li>
+          <li class="sch-item is-break"><p class="sch-time"><time>10:30</time><span>to 11:00</span></p><div class="sch-body"><h4>Break</h4></div></li>
+          <li class="sch-item is-key"><p class="sch-time"><time>11:00</time><span>to 12:30</span></p><div class="sch-body"><h4>DeScIn keynotes</h4><ul class="sch-talks"><li><b>3</b><span><strong>Prof. John S. Gero</strong>The Cognition and Neurocognition of Designing With and Without GenAI</span><button type="button" data-talk="bio-gero" aria-label="About the talk by Prof. John S. Gero">About the talk</button></li><li><b>4</b><span><strong>Prof. Amaresh Chakrabarti</strong>Four Universal Laws of Design</span><button type="button" data-talk="bio-amaresh" aria-label="About the talk by Prof. Amaresh Chakrabarti">About the talk</button></li></ul></div></li>
+          <li class="sch-item is-break"><p class="sch-time"><time>12:30</time><span>to 13:30</span></p><div class="sch-body"><h4>Group photo and lunch</h4></div></li>
+          <li class="sch-item is-work"><p class="sch-time"><time>13:30</time><span>to 14:30</span></p><div class="sch-body"><h4>Panel discussion 1</h4></div></li>
+          <li class="sch-item is-work"><p class="sch-time"><time>14:30</time><span>to 16:00</span></p><div class="sch-body"><h4>Workshop session 1</h4><p>Seven workshops in parallel, one in each room. Titles will be announced.</p></div></li>
+          <li class="sch-item is-break"><p class="sch-time"><time>16:00</time><span>to 16:30</span></p><div class="sch-body"><h4>Break</h4></div></li>
+          <li class="sch-item is-paper"><p class="sch-time"><time>16:30</time><span>to 18:40</span></p><div class="sch-body"><h4>Full podium papers</h4><p>54 papers in 7 rooms, in parallel.</p><ul class="sch-rooms"><li><b>Main Auditorium</b><span>User interfaces, UX and HCI</span><small>8 papers</small></li><li><b>Hall A</b><span>Systems, services and PSS</span><small>8 papers</small></li><li><b>Hall B</b><span>Ideation, creativity and synthesis; User interfaces, UX and HCI</span><small>8 papers</small></li><li><b>Hall C</b><span>Aesthetics, semiotics and semantics</span><small>7 papers</small></li><li><b>iHub room 1</b><span>Design theory and research methods</span><small>8 papers</small></li><li><b>iHub room 2</b><span>Applying design knowledge; Enabling technologies and tools</span><small>7 papers</small></li><li><b>Satish Dhawan Auditorium</b><span>Human factors in design</span><small>8 papers</small></li></ul></div></li>
+          <li class="sch-item is-eve"><p class="sch-time"><time>18:40</time><span>to 21:30</span></p><div class="sch-body"><h4>Young Researchers&rsquo; Event</h4><p>MMCR, Department of Design and Manufacturing.</p></div></li>
+        </ol>
+      </section>
+      <section class="sch-day" id="sch-day-7" role="tabpanel" aria-labelledby="sch-tab-7">
+        <h3>Thursday 7 January: papers, keynotes and workshops</h3>
+        <ol class="sch-list">
+          <li class="sch-item is-break"><p class="sch-time"><time>07:30</time><span>to 08:30</span></p><div class="sch-body"><h4>Registration</h4><p>J.N. Tata Auditorium.</p></div></li>
+          <li class="sch-item is-paper"><p class="sch-time"><time>08:30</time><span>to 10:30</span></p><div class="sch-body"><h4>Full podium papers</h4><p>49 papers in 7 rooms, in parallel.</p><ul class="sch-rooms"><li><b>Main Auditorium</b><span>User interfaces, UX and HCI</span><small>7 papers</small></li><li><b>Hall A</b><span>Systems, services and PSS</span><small>7 papers</small></li><li><b>Hall B</b><span>Ideation, creativity and synthesis</span><small>7 papers</small></li><li><b>Hall C</b><span>Aesthetics, semiotics and semantics</span><small>7 papers</small></li><li><b>iHub room 1</b><span>Design theory and research methods</span><small>7 papers</small></li><li><b>iHub room 2</b><span>Applying design knowledge</span><small>7 papers</small></li><li><b>Satish Dhawan Auditorium</b><span>Human factors in design</span><small>7 papers</small></li></ul></div></li>
+          <li class="sch-item is-break"><p class="sch-time"><time>10:30</time><span>to 11:00</span></p><div class="sch-body"><h4>Break</h4></div></li>
+          <li class="sch-item is-paper"><p class="sch-time"><time>11:00</time><span>to 12:30</span></p><div class="sch-body"><h4>Full podium papers</h4><p>34 papers in 7 rooms, in parallel.</p><ul class="sch-rooms"><li><b>Main Auditorium</b><span>User interfaces, UX and HCI</span><small>5 papers</small></li><li><b>Hall A</b><span>Systems, services and PSS</span><small>4 papers</small></li><li><b>Hall B</b><span>Human factors in design</span><small>5 papers</small></li><li><b>Hall C</b><span>Design training and education</span><small>5 papers</small></li><li><b>iHub room 1</b><span>Evaluation and optimisation</span><small>5 papers</small></li><li><b>iHub room 2</b><span>Eco-design and sustainability</span><small>5 papers</small></li><li><b>Satish Dhawan Auditorium</b><span>Design theory and research methods</span><small>5 papers</small></li></ul></div></li>
+          <li class="sch-item is-break"><p class="sch-time"><time>12:30</time><span>to 13:30</span></p><div class="sch-body"><h4>Lunch</h4></div></li>
+          <li class="sch-item is-key"><p class="sch-time"><time>13:30</time><span>to 15:00</span></p><div class="sch-body"><h4>Keynotes</h4><ul class="sch-talks"><li><b>5</b><span><strong>Prof. M. Manivannan</strong>Galilean Challenge of Experience-centred Metaverse Design</span><button type="button" data-talk="bio-manivannan" aria-label="About the talk by Prof. M. Manivannan">About the talk</button></li><li><b>6</b><span><strong>Dr Rohini Srivathsa</strong>Preserving Human Centricity in Responsible AI and Design</span><button type="button" data-talk="bio-rohini" aria-label="About the talk by Dr Rohini Srivathsa">About the talk</button></li></ul></div></li>
+          <li class="sch-item is-work"><p class="sch-time"><time>15:00</time><span>to 16:30</span></p><div class="sch-body"><h4>Workshop session 2</h4><p>Seven workshops in parallel, one in each room. Titles will be announced.</p></div></li>
+          <li class="sch-item is-break"><p class="sch-time"><time>16:30</time><span>to 17:00</span></p><div class="sch-body"><h4>Break</h4></div></li>
+          <li class="sch-item is-paper"><p class="sch-time"><time>17:00</time><span>to 18:40</span></p><div class="sch-body"><h4>Short podium papers</h4><p>77 papers in 7 rooms, in parallel.</p><ul class="sch-rooms"><li><b>Main Auditorium</b><span>User interfaces, UX and HCI; Enabling technologies and tools</span><small>11 papers</small></li><li><b>Hall A</b><span>Systems, services and PSS</span><small>11 papers</small></li><li><b>Hall B</b><span>Ideation, creativity and synthesis</span><small>11 papers</small></li><li><b>Hall C</b><span>Aesthetics, semiotics and semantics</span><small>11 papers</small></li><li><b>iHub room 1</b><span>Design theory and research methods</span><small>11 papers</small></li><li><b>iHub room 2</b><span>Applying design knowledge; Enabling technologies and tools</span><small>11 papers</small></li><li><b>Satish Dhawan Auditorium</b><span>Eco-design and sustainability; Evaluation and optimisation</span><small>11 papers</small></li></ul></div></li>
+        </ol>
+      </section>
+      <section class="sch-day" id="sch-day-8" role="tabpanel" aria-labelledby="sch-tab-8">
+        <h3>Friday 8 January: papers, assembly and dinner</h3>
+        <ol class="sch-list">
+          <li class="sch-item is-break"><p class="sch-time"><time>07:30</time><span>to 08:30</span></p><div class="sch-body"><h4>Registration</h4><p>J.N. Tata Auditorium.</p></div></li>
+          <li class="sch-item is-paper"><p class="sch-time"><time>08:30</time><span>to 10:30</span></p><div class="sch-body"><h4>Full podium papers</h4><p>48 papers in 7 rooms, in parallel.</p><ul class="sch-rooms"><li><b>Main Auditorium</b><span>User interfaces, UX and HCI</span><small>7 papers</small></li><li><b>Hall A</b><span>Ideation, creativity and synthesis</span><small>7 papers</small></li><li><b>Hall B</b><span>Aesthetics, semiotics and semantics</span><small>7 papers</small></li><li><b>Hall C</b><span>Evaluation and optimisation</span><small>7 papers</small></li><li><b>iHub room 1</b><span>Design for X</span><small>7 papers</small></li><li><b>iHub room 2</b><span>Modelling, prototyping and simulation</span><small>7 papers</small></li><li><b>Satish Dhawan Auditorium</b><span>Design training and education</span><small>6 papers</small></li></ul></div></li>
+          <li class="sch-item is-break"><p class="sch-time"><time>10:30</time><span>to 11:00</span></p><div class="sch-body"><h4>Break and Market Place</h4><p>The Market Place is open in the lower foyer.</p></div></li>
+          <li class="sch-item is-paper"><p class="sch-time"><time>11:00</time><span>to 12:30</span></p><div class="sch-body"><h4>Full podium papers</h4><p>34 papers in 7 rooms, in parallel.</p><ul class="sch-rooms"><li><b>Main Auditorium</b><span>User interfaces, UX and HCI</span><small>5 papers</small></li><li><b>Hall A</b><span>Eco-design and sustainability</span><small>5 papers</small></li><li><b>Hall B</b><span>Modelling, prototyping and simulation</span><small>4 papers</small></li><li><b>Hall C</b><span>Teams, collaboration and communication</span><small>5 papers</small></li><li><b>iHub room 1</b><span>Applying design knowledge; Enabling technologies and tools</span><small>5 papers</small></li><li><b>iHub room 2</b><span>Design theory and research methods</span><small>5 papers</small></li><li><b>Satish Dhawan Auditorium</b><span>Ideation, creativity and synthesis</span><small>5 papers</small></li></ul></div></li>
+          <li class="sch-item is-break"><p class="sch-time"><time>12:30</time><span>to 13:30</span></p><div class="sch-body"><h4>Lunch</h4></div></li>
+          <li class="sch-item is-key"><p class="sch-time"><time>13:30</time><span>to 15:00</span></p><div class="sch-body"><h4>Keynotes</h4><ul class="sch-talks"><li><b>7</b><span><strong>Prof. Frido Smulders</strong>The slippery slope of &lsquo;design beyond design&rsquo;</span><button type="button" data-talk="bio-smulders" aria-label="About the talk by Prof. Frido Smulders">About the talk</button></li><li><b>8</b><span><strong>Prof. Ola Isaksson</strong>Design in the Age of AI: From Design Intent to Sustainable and Circular Industrial Transformation</span><button type="button" data-talk="bio-ola" aria-label="About the talk by Prof. Ola Isaksson">About the talk</button></li></ul></div></li>
+          <li class="sch-item is-work"><p class="sch-time"><time>15:00</time><span>to 16:30</span></p><div class="sch-body"><h4>Workshop session 3</h4><p>Workshops in parallel, including the Springer Publishing Workshop with Swati Meherishi. Other titles will be announced.</p></div></li>
+          <li class="sch-item is-break"><p class="sch-time"><time>16:30</time><span>to 17:00</span></p><div class="sch-body"><h4>Break and Market Place</h4><p>The Market Place is open in the lower foyer.</p></div></li>
+          <li class="sch-item is-key"><p class="sch-time"><time>17:00</time><span>to 18:00</span></p><div class="sch-body"><h4>DeScIn Assembly</h4></div></li>
+          <li class="sch-item is-eve"><p class="sch-time"><time>18:00</time><span>to 18:45</span></p><div class="sch-body"><h4>Cultural evening</h4><p>J.N. Tata Auditorium.</p></div></li>
+          <li class="sch-item is-break"><p class="sch-time"><time>19:00</time><span>to 19:30</span></p><div class="sch-body"><h4>Transfer to Jawahar Lawn</h4></div></li>
+          <li class="sch-item is-eve"><p class="sch-time"><time>19:30</time><span>to 21:30</span></p><div class="sch-body"><h4>Conference dinner</h4><p>Jawahar Lawn.</p></div></li>
+        </ol>
+      </section>
+      <section class="sch-day" id="sch-day-9" role="tabpanel" aria-labelledby="sch-tab-9">
+        <h3>Saturday 9 January: papers, panel and valedictory</h3>
+        <ol class="sch-list">
+          <li class="sch-item is-break"><p class="sch-time"><time>07:30</time><span>to 08:30</span></p><div class="sch-body"><h4>Registration</h4><p>J.N. Tata Auditorium.</p></div></li>
+          <li class="sch-item is-paper"><p class="sch-time"><time>08:30</time><span>to 10:30</span></p><div class="sch-body"><h4>Full podium papers</h4><p>49 papers in 7 rooms, in parallel.</p><ul class="sch-rooms"><li><b>Main Auditorium</b><span>Design training and education</span><small>7 papers</small></li><li><b>Hall A</b><span>Eco-design and sustainability</span><small>7 papers</small></li><li><b>Hall B</b><span>Aesthetics, semiotics and semantics</span><small>7 papers</small></li><li><b>Hall C</b><span>Teams, collaboration and communication</span><small>7 papers</small></li><li><b>iHub room 1</b><span>Evaluation and optimisation</span><small>7 papers</small></li><li><b>iHub room 2</b><span>Design for X</span><small>7 papers</small></li><li><b>Satish Dhawan Auditorium</b><span>Ideation, creativity and synthesis</span><small>7 papers</small></li></ul></div></li>
+          <li class="sch-item is-break"><p class="sch-time"><time>10:30</time><span>to 11:00</span></p><div class="sch-body"><h4>Break and Market Place</h4><p>The Market Place is open in the lower foyer.</p></div></li>
+          <li class="sch-item is-paper"><p class="sch-time"><time>11:00</time><span>to 12:30</span></p><div class="sch-body"><h4>Short podium papers</h4><p>69 papers in 7 rooms, in parallel.</p><ul class="sch-rooms"><li><b>Main Auditorium</b><span>User interfaces, UX and HCI</span><small>10 papers</small></li><li><b>Hall A</b><span>Systems, services and PSS</span><small>10 papers</small></li><li><b>Hall B</b><span>Ideation, creativity and synthesis</span><small>10 papers</small></li><li><b>Hall C</b><span>Aesthetics, semiotics and semantics</span><small>9 papers</small></li><li><b>iHub room 1</b><span>Design theory and research methods</span><small>10 papers</small></li><li><b>iHub room 2</b><span>Human factors in design</span><small>10 papers</small></li><li><b>Satish Dhawan Auditorium</b><span>Design and knowledge management; Innovation management and entrepreneurship; Applying design knowledge</span><small>10 papers</small></li></ul></div></li>
+          <li class="sch-item is-break"><p class="sch-time"><time>12:30</time><span>to 13:30</span></p><div class="sch-body"><h4>Lunch</h4></div></li>
+          <li class="sch-item is-work"><p class="sch-time"><time>13:30</time><span>to 14:30</span></p><div class="sch-body"><h4>Panel discussion 2</h4></div></li>
+          <li class="sch-item is-paper"><p class="sch-time"><time>14:30</time><span>to 16:30</span></p><div class="sch-body"><h4>Papers and workshops</h4><p>40 papers in 4 rooms, in parallel. Three workshops run in the other rooms.</p><ul class="sch-rooms"><li><b>Main Auditorium</b><span>Enabling technologies and tools</span><small>7 papers</small></li><li><b>Hall A</b><span>Design and knowledge management; Innovation management and entrepreneurship</span><small>7 papers</small></li><li class="is-ws"><b>Hall B</b><span>Workshop</span></li><li class="is-ws"><b>Hall C</b><span>Workshop</span></li><li><b>iHub room 1</b><span>User interfaces, UX and HCI; Enabling technologies and tools</span><small>13 papers</small></li><li class="is-ws"><b>iHub room 2</b><span>Workshop</span></li><li><b>Satish Dhawan Auditorium</b><span>Design theory and research methods; Applying design knowledge; Design training and education; Enabling technologies and tools</span><small>13 papers</small></li></ul></div></li>
+          <li class="sch-item is-break"><p class="sch-time"><time>16:30</time><span>to 17:00</span></p><div class="sch-body"><h4>Break</h4></div></li>
+          <li class="sch-item is-paper"><p class="sch-time"><time>17:00</time><span>to 18:30</span></p><div class="sch-body"><h4>Short podium papers</h4><p>70 papers in 7 rooms, in parallel.</p><ul class="sch-rooms"><li><b>Main Auditorium</b><span>User interfaces, UX and HCI</span><small>10 papers</small></li><li><b>Hall A</b><span>Evaluation and optimisation; Enabling technologies and tools</span><small>10 papers</small></li><li><b>Hall B</b><span>Design for X; Enabling technologies and tools</span><small>10 papers</small></li><li><b>Hall C</b><span>User interfaces, UX and HCI</span><small>10 papers</small></li><li><b>iHub room 1</b><span>Teams, collaboration and communication; Enabling technologies and tools</span><small>10 papers</small></li><li><b>iHub room 2</b><span>Design training and education</span><small>10 papers</small></li><li><b>Satish Dhawan Auditorium</b><span>Aesthetics, semiotics and semantics; Eco-design and sustainability; Modelling, prototyping and simulation</span><small>10 papers</small></li></ul></div></li>
+          <li class="sch-item is-key"><p class="sch-time"><time>18:30</time><span>to 19:15</span></p><div class="sch-body"><h4>Valedictory</h4><p>Certificates of merit, Young Researchers&rsquo; report and the ICoRD&rsquo;29 announcement.</p></div></li>
+          <li class="sch-item is-eve"><p class="sch-time"><time>19:15</time><span>to 19:45</span></p><div class="sch-body"><h4>High tea</h4></div></li>
+        </ol>
+      </section>
+    </div>
+    <h4 class="featurette-heading">Where things happen</h4>
+    <ul class="list-brand">
+      <li><b>Paper sessions and workshops:</b> Main Auditorium (J.N. Tata Auditorium), Halls A, B and C, iHub rooms 1 and 2 (FSID), and Satish Dhawan Auditorium.</li>
+      <li><b>Registration:</b> J.N. Tata Auditorium, 07:30 to 08:30 every day.</li>
+      <li><b>Market Place:</b> lower foyer, on Friday at 10:30 and 16:30 and on Saturday at 10:30.</li>
+      <li><b>Evenings:</b> Young Researchers&rsquo; Event at MMCR, Department of Design and Manufacturing (Wednesday). Cultural evening at J.N. Tata Auditorium, then dinner at Jawahar Lawn (Friday).</li>
+    </ul>
+    <h4 class="featurette-heading">All four days on one sheet</h4>
+    <a class="sch-graphic" href="assets/data/ICoRD27_Schedule_Tentative.pdf" target="_blank" rel="noopener"><img src="assets/images/schedule-tentative.webp" width="2000" height="1414" loading="lazy" alt="Tentative programme for 6 to 9 January 2027 with every session by day, time and room. Opens the PDF."></a>
+  </div>
+</div>
+<hr class="featurette-divider">
+<script>
+  /* Day tabs. Opens on today's date during the conference, otherwise on day 1. */
+  (function () {
+    var page = document.getElementById('icord-schedule');
+    var tabs = [].slice.call(page.querySelectorAll('[role="tab"]'));
+    function show(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () {
+        show(t);
+        // Reading far down a day: go back to the start of the new one
+        var bar = t.parentNode, top = bar.parentNode.getBoundingClientRect().top;
+        var head = document.getElementById('site-header').offsetHeight;
+        if (top < head) window.scrollTo({ top: window.scrollY + top - head, behavior: 'instant' });
+      });
+      t.addEventListener('keydown', function (e) {
+        var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        var n = tabs[(i + step + tabs.length) % tabs.length];
+        show(n); n.focus();
+      });
+    });
+    var today = todayIST();
+    show(tabs.filter(function (t) { return t.getAttribute('data-day') === today; })[0] || tabs[0]);
+    // Talk details reuse the speaker dialogs on the home page
+    page.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-talk]');
+      if (!b) return;
+      var d = document.getElementById(b.getAttribute('data-talk'));
+      d.showModal(); d.scrollTop = 0;
+    });
+  })();
+</script>

@@ -52,6 +52,7 @@
 .spk-info .spk-tag { background: transparent; color: #fff; padding: 0; }
 .spk-info .spk-tag .shape { font-size: 11px; }
 .spk-note { color: var(--soft); font-size: .92rem; margin-top: 16px !important; }
+body.brand .spk-note a, body.brand .spk-note a:hover { color: var(--lime); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 body.brand .speakers :focus-visible { outline-color: var(--lime); }
 
 /* The whole card opens the details; this button is the visible cue and the keyboard route */
