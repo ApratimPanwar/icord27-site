@@ -108,7 +108,7 @@ body.brand :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px;
 .nav-more-btn svg { width: 16px; height: 16px; transition: transform .2s ease; }
 .nav-more.is-open .nav-more-btn svg { transform: rotate(180deg); }
 .nav-more-btn:hover, .nav-more.is-open .nav-more-btn { background: rgba(35, 31, 35, .06); }
-.nav-more:has(.active-item) .nav-more-btn { font-weight: 700; color: var(--magenta); }
+.nav-more:has(.active-item) .nav-more-btn { color: var(--magenta); }
 .site-nav .nav-more-menu {
   position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px; z-index: 1100;
   display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px;
@@ -130,8 +130,8 @@ body.brand :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px;
 }
 .site-nav a.nav-link-brand:hover::after,
 .site-nav a.nav-link-brand.active-item::after { transform: scaleX(1); }
-.site-nav a.nav-link-brand.active-item { font-weight: 700; }
-.site-nav menu a.nav-hi { font-weight: 700; }
+.site-nav a.nav-link-brand.active-item { font-weight: 500; }
+.site-nav menu a.nav-hi { font-weight: 500; }
 .header-cta { flex: none; }
 .nav-toggle {
   display: none; margin-left: auto; width: 46px; height: 46px; border-radius: 50%;
@@ -501,6 +501,16 @@ a.logo-tile:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px;
 .logo-tile.logo-drs img { transform: scale(1.15); transform-origin: left center; }
 /* near-square sponsor mark: taller than the wide logos so its wordmark reads, without moving the row */
 .logo-tile.logo-i40 { height: 80px; margin-block: -11px; }
+/* Wide screens: every logo group on one row. Logos shrink with the window so the row never wraps. */
+@media (min-width: 1200px) {
+  .footer-logos .wrap { --lh: clamp(28px, 2.55vw, 50px); max-width: none; flex-wrap: nowrap; justify-content: space-between; gap: 0 clamp(18px, 2.2vw, 40px); }
+  .footer-logos .logo-group { flex: 0 0 auto; }
+  .footer-logos .logo-group small { white-space: nowrap; }
+  .footer-logos .logo-group .logos { gap: clamp(8px, .9vw, 16px); }
+  .footer-logos .logo-tile { height: var(--lh); }
+  .footer-logos .logo-tile img { max-width: none; }
+  .footer-logos .logo-tile.logo-i40 { height: calc(var(--lh) * 1.38); margin-block: calc(var(--lh) * -.19); }
+}
 .footer-main { padding: 48px 0 28px; }
 .footer-main .wrap { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 36px; }
 .footer-main h4 { color: #fff; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 14px; font-weight: 700; }
@@ -535,6 +545,7 @@ a.logo-tile:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px;
   .site-nav { display: block; }
   .site-nav menu { flex-direction: column; align-items: stretch; gap: 0; }
   .site-nav a.nav-link-brand { font-size: 1.4rem; font-weight: 700; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .site-nav a.nav-link-brand.active-item, .site-nav menu a.nav-hi { font-weight: 700; }
   .site-nav a.nav-link-brand::after { left: 0; right: auto; width: 40px; bottom: 10px; }
   .nav-open { overflow: hidden; }
   /* backdrop-filter would make the header the containing block of the fixed drawer */
